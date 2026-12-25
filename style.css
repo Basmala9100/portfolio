@@ -52,6 +52,19 @@ img {
     margin: 0 auto;
 }
 
+.about-photo {
+    width: 100%;
+    max-width: 240px;
+    margin: 24px auto 0;
+}
+
+.about-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
 /* =========================
    NAVIGATION
 ========================= */
@@ -63,6 +76,10 @@ img {
     background: rgba(247, 247, 243, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(222, 223, 220, 0.7);
+}
+
+section[id] {
+    scroll-margin-top: 90px;
 }
 
 .nav {
@@ -93,6 +110,12 @@ img {
 
 .nav-links a:hover {
     color: var(--ink);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
 }
 
 /* =========================
@@ -290,6 +313,14 @@ img {
 .project p:not(.tag) {
     color: var(--muted);
     max-width: 820px;
+}
+
+.project:hover p:not(.tag) {
+    color: #c8cbd0;
+}
+
+.project:hover a {
+    color: #ffffff;
 }
 
 .chips {
@@ -522,17 +553,22 @@ img {
 
     /* Navigation */
     .nav {
-        min-height: 68px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 0;
+        gap: 8px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.76rem;
+        white-space: normal;
     }
 
     .brand {
         font-size: 1.35rem;
-    }
-
-    .nav-links {
-        gap: 12px;
-        font-size: 0.78rem;
-        white-space: nowrap;
     }
 
     /* Hero */
@@ -680,6 +716,20 @@ img {
     .footer .container {
         flex-direction: column;
         gap: 10px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
 

@@ -1,0 +1,3 @@
+# Ignore all CV files except the portfolio CV
+assets/*.pdf
+!assets/Basmala_Ahmed_cv.pdf
